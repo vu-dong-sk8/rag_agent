@@ -1,0 +1,1322 @@
+[
+  {
+    "order_code": "TZ-1001",
+    "customer_name": "Khách mô phỏng 001",
+    "customer_phone": "0000001201",
+    "status": "da_giao",
+    "order_date": "2026-11-21",
+    "delivered_date": "2026-11-23",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "128380",
+        "quantity": 3,
+        "unit_price": 8590000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1002",
+    "customer_name": "Khách mô phỏng 002",
+    "customer_phone": "0000001202",
+    "status": "da_giao",
+    "order_date": "2026-11-10",
+    "delivered_date": "2026-11-12",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "77978",
+        "quantity": 3,
+        "unit_price": 20490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "139490",
+        "quantity": 3,
+        "unit_price": 4570000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "99768",
+        "quantity": 3,
+        "unit_price": 8990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1003",
+    "customer_name": "Khách mô phỏng 003",
+    "customer_phone": "0000001203",
+    "status": "da_giao",
+    "order_date": "2025-09-30",
+    "delivered_date": "2025-10-02",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "142528",
+        "quantity": 3,
+        "unit_price": 22990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "120537",
+        "quantity": 2,
+        "unit_price": 25990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1004",
+    "customer_name": "Khách mô phỏng 004",
+    "customer_phone": "0000001204",
+    "status": "cho_xac_nhan",
+    "order_date": "2026-11-25",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "133896",
+        "quantity": 3,
+        "unit_price": 25990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "93788",
+        "quantity": 1,
+        "unit_price": 7990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "141651",
+        "quantity": 1,
+        "unit_price": 38690000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1005",
+    "customer_name": "Khách mô phỏng 005",
+    "customer_phone": "0000001205",
+    "status": "hoan_tra",
+    "order_date": "2026-11-19",
+    "delivered_date": "2026-11-21",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "126024",
+        "quantity": 1,
+        "unit_price": 11000000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125879",
+        "quantity": 3,
+        "unit_price": 21290000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1006",
+    "customer_name": "Khách mô phỏng 006",
+    "customer_phone": "0000001206",
+    "status": "da_huy",
+    "order_date": "2026-11-24",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "145165",
+        "quantity": 1,
+        "unit_price": 29990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "143094",
+        "quantity": 2,
+        "unit_price": 16990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1007",
+    "customer_name": "Khách mô phỏng 007",
+    "customer_phone": "0000001207",
+    "status": "da_giao",
+    "order_date": "2026-10-24",
+    "delivered_date": "2026-10-26",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "90114",
+        "quantity": 2,
+        "unit_price": 27890000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "141684",
+        "quantity": 3,
+        "unit_price": 74990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1008",
+    "customer_name": "Khách mô phỏng 008",
+    "customer_phone": "0000001208",
+    "status": "hoan_tra",
+    "order_date": "2025-12-30",
+    "delivered_date": "2026-01-01",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "85280",
+        "quantity": 1,
+        "unit_price": 19490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1009",
+    "customer_name": "Khách mô phỏng 009",
+    "customer_phone": "0000001209",
+    "status": "hoan_tra",
+    "order_date": "2026-02-19",
+    "delivered_date": "2026-02-21",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "100815",
+        "quantity": 1,
+        "unit_price": 16190000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "110161",
+        "quantity": 3,
+        "unit_price": 25690000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1010",
+    "customer_name": "Khách mô phỏng 010",
+    "customer_phone": "0000001210",
+    "status": "hoan_tra",
+    "order_date": "2026-06-16",
+    "delivered_date": "2026-06-18",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "51996",
+        "quantity": 2,
+        "unit_price": 27990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1011",
+    "customer_name": "Khách mô phỏng 011",
+    "customer_phone": "0000001211",
+    "status": "da_huy",
+    "order_date": "2026-04-21",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "144019",
+        "quantity": 3,
+        "unit_price": 26990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1012",
+    "customer_name": "Khách mô phỏng 012",
+    "customer_phone": "0000001212",
+    "status": "hoan_tra",
+    "order_date": "2026-03-11",
+    "delivered_date": "2026-03-13",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125698",
+        "quantity": 3,
+        "unit_price": 33490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1013",
+    "customer_name": "Khách mô phỏng 013",
+    "customer_phone": "0000001213",
+    "status": "hoan_tra",
+    "order_date": "2025-08-30",
+    "delivered_date": "2025-09-01",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "137232",
+        "quantity": 2,
+        "unit_price": 32490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "94083",
+        "quantity": 2,
+        "unit_price": 38590000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1014",
+    "customer_name": "Khách mô phỏng 014",
+    "customer_phone": "0000001214",
+    "status": "hoan_tra",
+    "order_date": "2026-03-21",
+    "delivered_date": "2026-03-23",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "115958",
+        "quantity": 1,
+        "unit_price": 49990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "141669",
+        "quantity": 1,
+        "unit_price": 48490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "131928",
+        "quantity": 1,
+        "unit_price": 72990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1015",
+    "customer_name": "Khách mô phỏng 015",
+    "customer_phone": "0000001215",
+    "status": "hoan_tra",
+    "order_date": "2025-08-24",
+    "delivered_date": "2025-08-26",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "139490",
+        "quantity": 2,
+        "unit_price": 4570000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "144012",
+        "quantity": 1,
+        "unit_price": 28990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "116688",
+        "quantity": 2,
+        "unit_price": 28990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1016",
+    "customer_name": "Khách mô phỏng 016",
+    "customer_phone": "0000001216",
+    "status": "dang_giao",
+    "order_date": "2025-09-14",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "130373",
+        "quantity": 3,
+        "unit_price": 26590000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1017",
+    "customer_name": "Khách mô phỏng 017",
+    "customer_phone": "0000001217",
+    "status": "da_huy",
+    "order_date": "2025-12-13",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "127303",
+        "quantity": 3,
+        "unit_price": 21090000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "109159",
+        "quantity": 2,
+        "unit_price": 7390000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1018",
+    "customer_name": "Khách mô phỏng 018",
+    "customer_phone": "0000001218",
+    "status": "da_giao",
+    "order_date": "2026-02-14",
+    "delivered_date": "2026-02-16",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "66622",
+        "quantity": 2,
+        "unit_price": 15990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "105640",
+        "quantity": 1,
+        "unit_price": 26990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "144019",
+        "quantity": 2,
+        "unit_price": 26990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1019",
+    "customer_name": "Khách mô phỏng 019",
+    "customer_phone": "0000001219",
+    "status": "da_giao",
+    "order_date": "2026-11-17",
+    "delivered_date": "2026-11-19",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "84108",
+        "quantity": 3,
+        "unit_price": 20490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1020",
+    "customer_name": "Khách mô phỏng 020",
+    "customer_phone": "0000001220",
+    "status": "hoan_tra",
+    "order_date": "2026-04-01",
+    "delivered_date": "2026-04-03",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "107708",
+        "quantity": 2,
+        "unit_price": 25890000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "124253",
+        "quantity": 3,
+        "unit_price": 45990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "128180",
+        "quantity": 2,
+        "unit_price": 22580000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1021",
+    "customer_name": "Khách mô phỏng 021",
+    "customer_phone": "0000001221",
+    "status": "da_huy",
+    "order_date": "2026-03-07",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "130263",
+        "quantity": 3,
+        "unit_price": 34490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125704",
+        "quantity": 1,
+        "unit_price": 39890000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1022",
+    "customer_name": "Khách mô phỏng 022",
+    "customer_phone": "0000001222",
+    "status": "da_giao",
+    "order_date": "2026-06-12",
+    "delivered_date": "2026-06-14",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "126024",
+        "quantity": 3,
+        "unit_price": 11000000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "133896",
+        "quantity": 3,
+        "unit_price": 25990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1023",
+    "customer_name": "Khách mô phỏng 023",
+    "customer_phone": "0000001223",
+    "status": "hoan_tra",
+    "order_date": "2026-07-12",
+    "delivered_date": "2026-07-14",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "107718",
+        "quantity": 3,
+        "unit_price": 23490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125698",
+        "quantity": 2,
+        "unit_price": 33490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1024",
+    "customer_name": "Khách mô phỏng 024",
+    "customer_phone": "0000001224",
+    "status": "cho_xac_nhan",
+    "order_date": "2025-12-26",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "140419",
+        "quantity": 1,
+        "unit_price": 24090000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "51996",
+        "quantity": 1,
+        "unit_price": 27990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1025",
+    "customer_name": "Khách mô phỏng 025",
+    "customer_phone": "0000001225",
+    "status": "da_huy",
+    "order_date": "2026-09-10",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "112586",
+        "quantity": 1,
+        "unit_price": 31990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "141664",
+        "quantity": 2,
+        "unit_price": 45490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1026",
+    "customer_name": "Khách mô phỏng 026",
+    "customer_phone": "0000001226",
+    "status": "hoan_tra",
+    "order_date": "2026-02-15",
+    "delivered_date": "2026-02-17",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "115966",
+        "quantity": 1,
+        "unit_price": 57990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1027",
+    "customer_name": "Khách mô phỏng 027",
+    "customer_phone": "0000001227",
+    "status": "dang_giao",
+    "order_date": "2026-09-23",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "84109",
+        "quantity": 3,
+        "unit_price": 25490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "127303",
+        "quantity": 3,
+        "unit_price": 21090000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "122485",
+        "quantity": 2,
+        "unit_price": 8490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1028",
+    "customer_name": "Khách mô phỏng 028",
+    "customer_phone": "0000001228",
+    "status": "dang_giao",
+    "order_date": "2026-11-21",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "142539",
+        "quantity": 3,
+        "unit_price": 15290000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "86141",
+        "quantity": 2,
+        "unit_price": 42990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1029",
+    "customer_name": "Khách mô phỏng 029",
+    "customer_phone": "0000001229",
+    "status": "dang_giao",
+    "order_date": "2026-02-17",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "135163",
+        "quantity": 3,
+        "unit_price": 18490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1030",
+    "customer_name": "Khách mô phỏng 030",
+    "customer_phone": "0000001230",
+    "status": "dang_giao",
+    "order_date": "2026-01-21",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "134916",
+        "quantity": 2,
+        "unit_price": 16990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "121508",
+        "quantity": 3,
+        "unit_price": 4990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "132856",
+        "quantity": 1,
+        "unit_price": 15690000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1031",
+    "customer_name": "Khách mô phỏng 031",
+    "customer_phone": "0000001231",
+    "status": "dang_giao",
+    "order_date": "2025-10-18",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "90116",
+        "quantity": 2,
+        "unit_price": 38990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "134916",
+        "quantity": 1,
+        "unit_price": 16990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "131844",
+        "quantity": 3,
+        "unit_price": 20990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1032",
+    "customer_name": "Khách mô phỏng 032",
+    "customer_phone": "0000001232",
+    "status": "dang_giao",
+    "order_date": "2026-05-15",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "129978",
+        "quantity": 2,
+        "unit_price": 17580000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1033",
+    "customer_name": "Khách mô phỏng 033",
+    "customer_phone": "0000001233",
+    "status": "cho_xac_nhan",
+    "order_date": "2026-10-28",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "77978",
+        "quantity": 1,
+        "unit_price": 20490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "59294",
+        "quantity": 1,
+        "unit_price": 25290000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1034",
+    "customer_name": "Khách mô phỏng 034",
+    "customer_phone": "0000001234",
+    "status": "hoan_tra",
+    "order_date": "2026-03-23",
+    "delivered_date": "2026-03-25",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "142103",
+        "quantity": 2,
+        "unit_price": 30490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "45053",
+        "quantity": 2,
+        "unit_price": 25590000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1035",
+    "customer_name": "Khách mô phỏng 035",
+    "customer_phone": "0000001235",
+    "status": "cho_xac_nhan",
+    "order_date": "2026-03-14",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "142528",
+        "quantity": 1,
+        "unit_price": 22990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "143013",
+        "quantity": 1,
+        "unit_price": 30990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1036",
+    "customer_name": "Khách mô phỏng 036",
+    "customer_phone": "0000001236",
+    "status": "hoan_tra",
+    "order_date": "2026-02-28",
+    "delivered_date": "2026-03-02",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "130263",
+        "quantity": 3,
+        "unit_price": 34490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1037",
+    "customer_name": "Khách mô phỏng 037",
+    "customer_phone": "0000001237",
+    "status": "da_giao",
+    "order_date": "2026-04-01",
+    "delivered_date": "2026-04-03",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "119650",
+        "quantity": 3,
+        "unit_price": 10290000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "145165",
+        "quantity": 2,
+        "unit_price": 29990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "112584",
+        "quantity": 1,
+        "unit_price": 23890000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1038",
+    "customer_name": "Khách mô phỏng 038",
+    "customer_phone": "0000001238",
+    "status": "dang_giao",
+    "order_date": "2025-12-27",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "84109",
+        "quantity": 3,
+        "unit_price": 25490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1039",
+    "customer_name": "Khách mô phỏng 039",
+    "customer_phone": "0000001239",
+    "status": "hoan_tra",
+    "order_date": "2025-09-18",
+    "delivered_date": "2025-09-20",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125879",
+        "quantity": 3,
+        "unit_price": 21290000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1040",
+    "customer_name": "Khách mô phỏng 040",
+    "customer_phone": "0000001240",
+    "status": "dang_giao",
+    "order_date": "2026-03-21",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "145165",
+        "quantity": 3,
+        "unit_price": 29990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125121",
+        "quantity": 3,
+        "unit_price": 31490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "140081",
+        "quantity": 1,
+        "unit_price": 15490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1041",
+    "customer_name": "Khách mô phỏng 041",
+    "customer_phone": "0000001241",
+    "status": "hoan_tra",
+    "order_date": "2026-09-12",
+    "delivered_date": "2026-09-14",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "140423",
+        "quantity": 1,
+        "unit_price": 35990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1042",
+    "customer_name": "Khách mô phỏng 042",
+    "customer_phone": "0000001242",
+    "status": "da_huy",
+    "order_date": "2026-07-07",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "108995",
+        "quantity": 1,
+        "unit_price": 31990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125874",
+        "quantity": 2,
+        "unit_price": 18690000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1043",
+    "customer_name": "Khách mô phỏng 043",
+    "customer_phone": "0000001243",
+    "status": "da_giao",
+    "order_date": "2026-08-18",
+    "delivered_date": "2026-08-20",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "84111",
+        "quantity": 2,
+        "unit_price": 13590000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125579",
+        "quantity": 2,
+        "unit_price": 20990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1044",
+    "customer_name": "Khách mô phỏng 044",
+    "customer_phone": "0000001244",
+    "status": "da_huy",
+    "order_date": "2026-06-29",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "119577",
+        "quantity": 3,
+        "unit_price": 5590000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "99770",
+        "quantity": 2,
+        "unit_price": 33990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1045",
+    "customer_name": "Khách mô phỏng 045",
+    "customer_phone": "0000001245",
+    "status": "da_huy",
+    "order_date": "2026-09-23",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "94083",
+        "quantity": 1,
+        "unit_price": 38590000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "90112",
+        "quantity": 1,
+        "unit_price": 22190000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "140055",
+        "quantity": 1,
+        "unit_price": 46990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1046",
+    "customer_name": "Khách mô phỏng 046",
+    "customer_phone": "0000001246",
+    "status": "cho_xac_nhan",
+    "order_date": "2025-08-31",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "77978",
+        "quantity": 2,
+        "unit_price": 20490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "114010",
+        "quantity": 3,
+        "unit_price": 22990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1047",
+    "customer_name": "Khách mô phỏng 047",
+    "customer_phone": "0000001247",
+    "status": "dang_giao",
+    "order_date": "2026-11-10",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "43151",
+        "quantity": 3,
+        "unit_price": 24990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "59294",
+        "quantity": 3,
+        "unit_price": 25290000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1048",
+    "customer_name": "Khách mô phỏng 048",
+    "customer_phone": "0000001248",
+    "status": "hoan_tra",
+    "order_date": "2025-10-12",
+    "delivered_date": "2025-10-14",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "59255",
+        "quantity": 3,
+        "unit_price": 24990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "141699",
+        "quantity": 2,
+        "unit_price": 59490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "143013",
+        "quantity": 3,
+        "unit_price": 30990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1049",
+    "customer_name": "Khách mô phỏng 049",
+    "customer_phone": "0000001249",
+    "status": "hoan_tra",
+    "order_date": "2025-11-12",
+    "delivered_date": "2025-11-14",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "110662",
+        "quantity": 2,
+        "unit_price": 38990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1050",
+    "customer_name": "Khách mô phỏng 050",
+    "customer_phone": "0000001250",
+    "status": "hoan_tra",
+    "order_date": "2026-07-07",
+    "delivered_date": "2026-07-09",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125704",
+        "quantity": 2,
+        "unit_price": 39890000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "140081",
+        "quantity": 1,
+        "unit_price": 15490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "126024",
+        "quantity": 2,
+        "unit_price": 11000000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1051",
+    "customer_name": "Khách mô phỏng 051",
+    "customer_phone": "0000001251",
+    "status": "dang_giao",
+    "order_date": "2026-09-30",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "141708",
+        "quantity": 3,
+        "unit_price": 77990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "141684",
+        "quantity": 3,
+        "unit_price": 74990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "135318",
+        "quantity": 1,
+        "unit_price": 7990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1052",
+    "customer_name": "Khách mô phỏng 052",
+    "customer_phone": "0000001252",
+    "status": "hoan_tra",
+    "order_date": "2026-06-14",
+    "delivered_date": "2026-06-16",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "136350",
+        "quantity": 2,
+        "unit_price": 18490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "137049",
+        "quantity": 2,
+        "unit_price": 46290000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1053",
+    "customer_name": "Khách mô phỏng 053",
+    "customer_phone": "0000001253",
+    "status": "dang_giao",
+    "order_date": "2026-07-13",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "137049",
+        "quantity": 2,
+        "unit_price": 46290000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "112586",
+        "quantity": 2,
+        "unit_price": 31990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1054",
+    "customer_name": "Khách mô phỏng 054",
+    "customer_phone": "0000001254",
+    "status": "da_huy",
+    "order_date": "2026-11-16",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "140055",
+        "quantity": 1,
+        "unit_price": 46990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1055",
+    "customer_name": "Khách mô phỏng 055",
+    "customer_phone": "0000001255",
+    "status": "cho_xac_nhan",
+    "order_date": "2026-06-18",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "140055",
+        "quantity": 3,
+        "unit_price": 46990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1056",
+    "customer_name": "Khách mô phỏng 056",
+    "customer_phone": "0000001256",
+    "status": "hoan_tra",
+    "order_date": "2026-01-30",
+    "delivered_date": "2026-02-01",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "143094",
+        "quantity": 3,
+        "unit_price": 16990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "129218",
+        "quantity": 3,
+        "unit_price": 32990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1057",
+    "customer_name": "Khách mô phỏng 057",
+    "customer_phone": "0000001257",
+    "status": "hoan_tra",
+    "order_date": "2026-11-02",
+    "delivered_date": "2026-11-04",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "143094",
+        "quantity": 1,
+        "unit_price": 16990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "138964",
+        "quantity": 3,
+        "unit_price": 33990000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1058",
+    "customer_name": "Khách mô phỏng 058",
+    "customer_phone": "0000001258",
+    "status": "da_huy",
+    "order_date": "2026-04-19",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "128378",
+        "quantity": 3,
+        "unit_price": 5990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "144907",
+        "quantity": 3,
+        "unit_price": 24100000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "67006",
+        "quantity": 2,
+        "unit_price": 17690000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1059",
+    "customer_name": "Khách mô phỏng 059",
+    "customer_phone": "0000001259",
+    "status": "da_huy",
+    "order_date": "2026-06-27",
+    "delivered_date": null,
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "132812",
+        "quantity": 1,
+        "unit_price": 23990000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "130263",
+        "quantity": 2,
+        "unit_price": 34490000
+      }
+    ]
+  },
+  {
+    "order_code": "TZ-1060",
+    "customer_name": "Khách mô phỏng 060",
+    "customer_phone": "0000001260",
+    "status": "da_giao",
+    "order_date": "2026-06-26",
+    "delivered_date": "2026-06-28",
+    "items": [
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "100812",
+        "quantity": 2,
+        "unit_price": 14290000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "143131",
+        "quantity": 3,
+        "unit_price": 13490000
+      },
+      {
+        "source": "cellphones.com.vn",
+        "external_id": "125874",
+        "quantity": 1,
+        "unit_price": 18690000
+      }
+    ]
+  }
+]

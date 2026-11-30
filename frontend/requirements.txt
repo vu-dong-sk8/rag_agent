@@ -1,0 +1,6 @@
+streamlit>=1.67,<2
+requests>=2.32
+pandas>=2.2
+plotly>=5.24
+python-dotenv>=1.0
+tzdata>=2025.1

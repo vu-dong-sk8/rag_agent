@@ -1,0 +1,31 @@
+# Environment & Secrets
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Local Databases
+*.db
+*.sqlite3
+*.sqlite3-journal
+
+# Vector index & generated data (do not commit)
+data/index/*
+!data/index/.gitkeep
+data/media/
+eval/results/*
+!eval/results/.gitkeep
+!eval/results/dashboard.png
+!eval/results/tro-ly-ai.png
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,65 @@
+{
+  "rows_before": 180,
+  "rows_after": 178,
+  "rows_dropped_total": 2,
+  "rows_dropped_missing_name": 0,
+  "rows_dropped_missing_price": 2,
+  "rows_dropped_outlier_price": 0,
+  "rows_dropped_duplicate": 0,
+  "missing_rate_pct_before": {
+    "product_id": 0.0,
+    "name": 0.0,
+    "brand": 0.0,
+    "category": 0.0,
+    "price_raw": 1.11,
+    "list_price_raw": 1.11,
+    "ram_raw": 10.56,
+    "rom_raw": 0.0,
+    "screen_raw": 1.67,
+    "specs_raw": 0.0,
+    "url": 0.0,
+    "source": 0.0,
+    "scraped_at": 0.0
+  },
+  "missing_rate_pct_after": {
+    "external_id": 0.0,
+    "name": 0.0,
+    "brand": 0.0,
+    "category": 0.0,
+    "price": 0.0,
+    "ram_gb": 9.55,
+    "rom_gb": 0.0,
+    "screen_size": 2.81,
+    "url": 0.0,
+    "source": 0.0,
+    "scraped_at": 0.0
+  },
+  "category_counts": {
+    "phone": 99,
+    "laptop": 79
+  },
+  "brand_counts": {
+    "Apple": 56,
+    "Xiaomi": 23,
+    "Samsung": 19,
+    "ASUS": 19,
+    "Lenovo": 17,
+    "OPPO": 9,
+    "Acer": 8,
+    "Nubia": 6,
+    "MSI": 5,
+    "Dell": 5,
+    "HP": 4,
+    "Sony": 3,
+    "Nothing": 1,
+    "HONOR": 1,
+    "Gigabyte": 1,
+    "Thunderobot": 1
+  },
+  "price_stats_vnd": {
+    "min": 3180000,
+    "median": 24040000,
+    "mean": 25803315,
+    "max": 77990000
+  }
+}

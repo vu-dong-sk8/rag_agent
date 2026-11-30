@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-techzone}
+      POSTGRES_USER: ${POSTGRES_USER:-techzone}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-techzone}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    build: ./backend
+    command:
+      - sh
+      - -c
+      - >-
+        python manage.py migrate --noinput &&
+        exec gunicorn config.wsgi:application --bind 0.0.0.0:8000
+        --workers 1 --threads 4 --timeout 310
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${COMPOSE_DATABASE_URL:-postgresql://${POSTGRES_USER:-techzone}:${POSTGRES_PASSWORD:-techzone}@postgres:5432/${POSTGRES_DB:-techzone}}
+      DATA_DIR: /data
+      FAISS_INDEX_PATH: /data/index
+      HF_HOME: /model-cache
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-4}
+    volumes:
+      - ./data/raw:/data/raw:ro
+      - ./data/processed:/data/processed:ro
+      - ./data/metadata.json:/data/metadata.json:ro
+      - ./eval:/app/eval
+      - policy_media:/data/media
+      - policy_index:/data/index
+      - model_cache:/model-cache
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health/', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 9
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      BACKEND_URL: http://backend:8000
+    volumes:
+      - ./.streamlit/config.toml:/app/frontend/.streamlit/config.toml:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  policy_media:
+  policy_index:
+  model_cache:

@@ -1,0 +1,25 @@
+# Stage 0: Web & API Core
+django>=5.0
+djangorestframework>=3.15
+django-cors-headers>=4.4
+python-dotenv>=1.0
+gunicorn>=22.0
+psycopg[binary]>=3.2
+
+# Data & Scraping (Stage 1+)
+pandas>=2.2
+requests>=2.32
+beautifulsoup4>=4.12
+
+# Testing
+pytest>=8.0
+pytest-django>=4.8
+
+# RAG & tool-calling validation
+sentence-transformers>=5.1,<6
+faiss-cpu>=1.9,<2
+python-docx>=1.1,<2
+pymupdf>=1.24,<3
+filelock>=3.15
+jsonschema>=4.26
+Pillow>=11

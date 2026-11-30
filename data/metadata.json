@@ -1,0 +1,74 @@
+[
+  {
+    "doc_id": "doi-tra",
+    "title": "Chính sách đổi trả TechZone",
+    "category": "doi_tra",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/huong-dan-huy-giao-dich-doi-tra",
+    "file": "raw/policies/doi-tra.docx"
+  },
+  {
+    "doc_id": "bao-hanh",
+    "title": "Chính sách bảo hành TechZone",
+    "category": "bao_hanh",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/quy-che-hoat-dong-ung-dung-cellphones/chinh-sach-bao-hanh",
+    "file": "raw/policies/bao-hanh.docx"
+  },
+  {
+    "doc_id": "tra-gop",
+    "title": "Chính sách trả góp TechZone",
+    "category": "tra_gop",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/tra-gop",
+    "file": "raw/policies/tra-gop.docx"
+  },
+  {
+    "doc_id": "van-chuyen",
+    "title": "Chính sách vận chuyển TechZone",
+    "category": "van_chuyen",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/chinh-sach-giao-hang",
+    "file": "raw/policies/van-chuyen.docx"
+  },
+  {
+    "doc_id": "khuyen-mai",
+    "title": "Chính sách khuyến mãi TechZone",
+    "category": "khuyen_mai",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/uu-dai-sinh-vien-hoc-sinh",
+    "file": "raw/policies/khuyen-mai.docx"
+  },
+  {
+    "doc_id": "thanh-toan",
+    "title": "Chính sách thanh toán TechZone",
+    "category": "thanh_toan",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/huong-dan-mua-hang-online",
+    "file": "raw/policies/thanh-toan.docx"
+  },
+  {
+    "doc_id": "bao-mat",
+    "title": "Chính sách bảo mật TechZone",
+    "category": "bao_mat",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/quy-che-hoat-dong-ung-dung-cellphones/chinh-sach-bao-mat",
+    "file": "raw/policies/bao-mat.docx"
+  },
+  {
+    "doc_id": "faq",
+    "title": "Hỏi đáp thường gặp TechZone",
+    "category": "faq",
+    "version": "1.0",
+    "effective_date": "2026-11-26",
+    "source": "https://cellphones.com.vn/huong-dan-mua-hang-online",
+    "file": "raw/policies/faq.docx"
+  }
+]
