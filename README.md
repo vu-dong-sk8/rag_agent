@@ -8,11 +8,39 @@
 
 - `frontend/api_client.py` xử lý mọi kết nối HTTP từ Streamlit. Backend tính thống kê, kiểm tra dữ liệu nhập và trả phân trang.
 - `backend/agent/` chạy bằng Python thuần. Django cung cấp hàm đọc đơn và lưu các lượt chat đã hoàn tất cùng dấu vết gọi công cụ và ticket trong một giao dịch.
-- Chunking theo cấu trúc tài liệu. Nội dung được nhóm theo mục đánh số và trang PDF, giữ nguyên từng bảng. Đoạn văn bản dài được chia tại khoảng trắng khi có thể, với ngưỡng mặc định 1.200 ký tự và các đoạn liền nhau.
-- BGE-M3 mã hóa văn bản Việt thành vector chuẩn hóa. Tích vô hướng trong FAISS cho điểm tương đồng cosine. Nguồn có tiêu đề, mục, phiên bản, ngày hiệu lực và số trang nếu trích từ PDF. [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3)
 - Django làm nóng FAISS và mô hình embedding ở luồng nền khi khởi động. Các truy vấn lặp dùng lại vector trong bộ nhớ. Truy xuất đọc bản chỉ mục đang hoạt động sau mỗi lần xây lại.
 - LLM chọn công cụ và đọc kết quả để quyết định bước kế tiếp. `MAX_AGENT_STEPS` mặc định là 5. Khi cần chuyển nhân viên, backend có thể tạo thêm ticket. Model chat mặc định là `qwen/qwen3.8-27b` trên Groq. [Groq Tool Use](https://console.groq.com/docs/tool-use/overview)
 - Khi nhận ra chủ đề nhưng thiếu quy định cho chi tiết được hỏi, trợ lý giới thiệu các mục liên quan trong chỉ mục hiện tại và trích nguồn từng mục.
+
+## Nguyên lý hoạt động của RAG
+
+TechZone xử lý tài liệu và xây chỉ mục trước. Khi khách hỏi về chính sách, agent tìm các đoạn phù hợp trong chỉ mục rồi dùng nội dung tìm được để trả lời và trích nguồn.
+
+### Hybrid chunking theo cấu trúc và độ dài
+
+Phương pháp kết hợp **chia theo cấu trúc tài liệu** (*structure-aware chunking*) với **chia theo giới hạn ký tự** (*length-based splitting*). Cấu trúc xác định nội dung nào nên đi cùng nhau. Giới hạn độ dài giúp mỗi đoạn văn bản tập trung vào một phần của mục.
+
+1. **Đọc tài liệu theo thứ tự.** PyMuPDF đọc văn bản và bảng trong PDF, kèm số trang. `python-docx` đọc đoạn văn và bảng theo thứ tự trong DOCX. [loaders.py](backend/agent/rag/loaders.py)
+2. **Gom văn bản theo mục.** Tiêu đề đánh số như `2.1 Các mức hoàn dự kiến` mở một mục mới. Nội dung trước mục đầu tiên thuộc phần `Mở đầu`. Với PDF, mỗi trang là một ranh giới bổ sung, kể cả khi một mục trải qua nhiều trang.
+3. **Chia phần văn bản dài.** Trong cùng mục và trang, hệ thống gộp các khối văn bản liền nhau. Nếu nội dung vượt **1.200 ký tự** mặc định, nó cắt tại khoảng trắng gần cuối đoạn khi có thể. Nếu không có điểm cắt phù hợp, nó cắt đúng giới hạn. Các đoạn nối tiếp nhau với **overlap bằng 0**.
+4. **Giữ trọn từng bảng.** Mỗi bảng được lưu thành một chunk riêng, giữ các hàng và dùng dấu `|` giữa các ô. Bảng có thể vượt 1.200 ký tự để giữ tiêu đề cột cùng các điều kiện và mức áp dụng. [chunking.py](backend/agent/rag/chunking.py)
+
+### Dense retriever với BGE-M3 và FAISS
+
+1. **Lập chỉ mục.** BGE-M3 mã hóa `tiêu đề tài liệu + tiêu đề mục + nội dung chunk` thành vector chuẩn hóa. Tiêu đề giúp bổ sung ngữ cảnh cho từng đoạn. FAISS lưu vector, còn `chunks.json` lưu nội dung và metadata tương ứng để trích nguồn, gồm nhóm chính sách, mục, phiên bản, ngày hiệu lực, nguồn và số trang PDF nếu có. [BGE-M3](https://huggingface.co/BAAI/bge-m3) · [embedder.py](backend/agent/rag/embedder.py) · [vector_store.py](backend/agent/rag/vector_store.py)
+2. **Hiểu câu hỏi.** LLM có thể diễn đạt lại câu hỏi đời thường thành truy vấn tập trung vào điều khoản cần tìm và truyền nhóm chính sách, chẳng hạn `doi_tra`, khi gọi `search_policy`. Câu hỏi có nhiều ý có thể dẫn tới nhiều lượt tìm. [prompts.py](backend/agent/prompts.py)
+3. **Xếp hạng đoạn.** Retriever mã hóa truy vấn bằng cùng mô hình dùng để xây chỉ mục. `FAISS IndexFlatIP` tính tích vô hướng trên các vector đã chuẩn hóa, tương đương **độ tương đồng cosine**, rồi xếp điểm từ cao xuống thấp. Nếu có `category`, retriever chỉ giữ các đoạn thuộc đúng nhóm đó. Mặc định nó trả tối đa **5 đoạn**. Cách xếp hạng này gọi là *dense retrieval có lọc metadata*. [retriever.py](backend/agent/rag/retriever.py) · [Tài liệu FAISS](https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances)
+4. **Chọn căn cứ trả lời.** `search_policy` chuyển tối đa **3 đoạn** đạt ngưỡng tương đồng cho agent. Hệ thống ưu tiên ngưỡng `RETRIEVAL_THRESHOLD` nếu được cấu hình, sau đó mới dùng ngưỡng hiệu chỉnh khớp với mô hình của chỉ mục. Khi các đoạn đều dưới ngưỡng, công cụ có thể gửi tên mục gần nhất để agent thử truy vấn lại. Các đoạn được chọn làm căn cứ cung cấp metadata để giao diện hiển thị nguồn trích dẫn. [search_policy.py](backend/agent/tools/search_policy.py) · [guardrails.py](backend/agent/guardrails.py) · [graph.py](backend/agent/graph.py)
+
+### Ví dụ truy xuất chính sách đổi trả
+
+Sau khi xây chỉ mục, có thể kiểm tra riêng bước truy xuất bằng PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m backend.agent.rag.retriever "Đổi ý và còn đủ hộp, phụ kiện thì được hoàn bao nhiêu?" --category doi_tra --top-k 2
+```
+
+Trong lần chạy với bộ chính sách mẫu, bảng ở mục **2.1 Các mức hoàn dự kiến** đứng đầu với điểm cosine `0.700270`, tiếp theo là mục **2 Thời hạn đổi trả** với `0.623593`. Dòng **Đổi ý** trong bảng cho biết mức hoàn dự kiến là **80% giá trị sản phẩm đã thanh toán** nếu gửi yêu cầu trong 30 ngày kể từ khi nhận máy và còn đủ hộp, phụ kiện. Agent có thể dùng các đoạn đạt ngưỡng để trả lời và dẫn nguồn theo từng mục.
 
 ## Nguồn dữ liệu
 
