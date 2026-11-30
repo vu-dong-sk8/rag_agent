@@ -4,19 +4,7 @@
 
 ## Kiến trúc
 
-```mermaid
-flowchart LR
-    Raw["Danh mục CellphoneS"] --> ETL["ETL pandas"]
-    ETL --> DB[("PostgreSQL / SQLite")]
-    UI["Streamlit · Trang chủ và 6 trang chức năng"] <-->|REST JSON / multipart| API["Django REST Framework"]
-    API <--> DB
-    API --> Agent["Vòng lặp agent · 5 tool"]
-    Agent <-->|Function calling| LLM["Groq Qwen / OpenAI"]
-    Docs["Tài liệu PDF / DOCX"] --> RAG["Tách mục và bảng · BGE-M3"]
-    RAG --> FAISS[("FAISS IndexFlatIP")]
-    Agent --> FAISS
-    Agent --> API
-```
+![Sơ đồ TechZone. Streamlit gọi Django REST API và agent gọi Groq hoặc OpenAI. ETL nạp sản phẩm vào PostgreSQL hoặc SQLite. BGE-M3 mã hóa tài liệu để agent truy xuất qua FAISS.](docs/architecture.png)
 
 - `frontend/api_client.py` xử lý mọi kết nối HTTP từ Streamlit. Backend tính thống kê, kiểm tra dữ liệu nhập và trả phân trang.
 - `backend/agent/` chạy bằng Python thuần. Django cung cấp hàm đọc đơn và lưu các lượt chat đã hoàn tất cùng dấu vết gọi công cụ và ticket trong một giao dịch.
