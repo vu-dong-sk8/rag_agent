@@ -1,5 +1,9 @@
 ﻿# TechZone
 
+[![Xem video demo TechZone trên giao diện Trợ lý AI](docs/techzone-demo.jpg)](docs/techzone-demo.mp4)
+
+[Xem video demo MP4, 1 phút 08 giây](docs/techzone-demo.mp4) · Hỏi chính sách → tra đơn → xác minh → chuyển nhân viên.
+
 Ứng dụng tiếng Việt để quản lý điện thoại, laptop, đơn hàng và yêu cầu hỗ trợ. Nhân viên theo dõi số liệu bằng dashboard Plotly. Khách hàng hỏi chính sách có trích nguồn, tra đơn sau xác minh và nhận mã ticket khi cần trao đổi với nhân viên.
 
 **Dữ liệu demo.** Các chính sách là bản biên soạn mô phỏng của TechZone. Mã đơn, thông tin xác minh, đơn hàng và tình huống trong bộ eval đều dùng dữ liệu mô phỏng.
