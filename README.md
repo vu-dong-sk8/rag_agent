@@ -2,6 +2,8 @@
 
 Ứng dụng tiếng Việt để quản lý điện thoại, laptop, đơn hàng và yêu cầu hỗ trợ. Nhân viên theo dõi số liệu bằng dashboard Plotly. Khách hàng hỏi chính sách có trích nguồn, tra đơn sau xác minh và nhận mã ticket khi cần trao đổi với nhân viên.
 
+**Dữ liệu demo.** Các chính sách là bản biên soạn mô phỏng của TechZone. Mã đơn, thông tin xác minh, đơn hàng và tình huống trong bộ eval đều dùng dữ liệu mô phỏng.
+
 ## Kiến trúc
 
 ![Sơ đồ TechZone. Streamlit gọi Django REST API và agent gọi Groq hoặc OpenAI. ETL nạp sản phẩm vào PostgreSQL hoặc SQLite. BGE-M3 mã hóa tài liệu để agent truy xuất qua FAISS.](docs/architecture.png)
@@ -122,9 +124,17 @@ Trong **Trợ lý AI**, dùng nút đính kèm để chọn tệp hoặc dùng m
 
 - Khi agent đang chuẩn bị câu trả lời, giao diện hiển thị ba chấm chuyển động và đổi nút **Gửi** thành **■ Dừng**. Khi dừng thành công, TechZone bỏ phản hồi đến muộn. Chỉ lượt hoàn tất mới được lưu câu trả lời và có thể tạo ticket. Yêu cầu đã gửi có thể tiếp tục chạy ở phía nhà cung cấp AI.
 - Mở **Nguồn trích dẫn** dưới câu trả lời để xem tài liệu. Bật **Hiện các tool đã gọi** ở thanh bên để xem công cụ, kết quả và độ trễ từng lần gọi.
-- **PyMuPDF** đọc PDF có lớp chữ, **python-docx** đọc DOCX. TXT, CSV và Markdown dùng UTF-8. Trợ lý đọc tối đa 4.000 ký tự đầu mỗi tệp. Với PDF scan, gửi trang cần hỏi dưới dạng ảnh.
 - Ảnh hỗ trợ JPG, PNG và WebP. Âm thanh hỗ trợ WAV, MP3, M4A, OGG, WebM và FLAC. Có thể chọn tối đa ba tệp và ghi một lượt từ micro. Mỗi tệp hoặc bản ghi tối đa 8 MB, mỗi lượt dùng một nguồn âm thanh.
-- **Pillow** chuẩn hóa ảnh trước khi gửi đến model đọc ảnh. Với cấu hình Groq mặc định, **Whisper Large V3 Turbo** chuyển giọng nói thành văn bản. Các biến `GROQ_VISION_MODEL`, `GROQ_TRANSCRIPTION_MODEL`, `OPENAI_VISION_MODEL` và `OPENAI_TRANSCRIPTION_MODEL` cho phép đổi model. Tệp đính kèm chat chỉ dùng trong lượt gửi. [Groq Vision](https://console.groq.com/docs/vision) · [Groq Speech to Text](https://console.groq.com/docs/speech-to-text)
+
+### Tài liệu, ảnh và giọng nói được xử lý thế nào?
+
+| Đầu vào | Xử lý trước khi agent trả lời | Thư viện hoặc model |
+|---|---|---|
+| PDF, DOCX, TXT, CSV, MD | Backend trích văn bản và bảng từ PDF có lớp chữ và từ DOCX. TXT, CSV và MD được đọc bằng UTF-8. Mỗi tệp cung cấp tối đa 4.000 ký tự ngữ cảnh cho lượt chat. Với PDF scan, gửi trang cần hỏi dưới dạng ảnh để model thị giác đọc chữ. | PyMuPDF, `python-docx`, giải mã UTF-8 bằng Python |
+| Ảnh PNG, JPEG, WebP | Pillow chỉnh hướng, thu ảnh về tối đa 2.048 px mỗi chiều và chuyển sang JPEG. Model thị giác nhận ảnh cùng câu hỏi, rồi trả mô tả và chép phần chữ liên quan. Agent nhận tối đa 4.000 ký tự từ mô tả đó. | Groq `qwen/qwen3.8-27b` · OpenAI `gpt-4o-mini` |
+| Giọng nói | Backend kiểm tra chữ ký định dạng rồi gửi bản ghi đến `/audio/transcriptions`. Agent nhận tối đa 2.000 ký tự bản chép lời và ghép với câu hỏi gõ tay nếu có. | Groq `whisper-large-v3-turbo` · OpenAI `gpt-4o-mini-transcribe` |
+
+`LLM_PROVIDER` chọn nhà cung cấp. Các biến `GROQ_VISION_MODEL`, `GROQ_TRANSCRIPTION_MODEL`, `OPENAI_VISION_MODEL` và `OPENAI_TRANSCRIPTION_MODEL` cho phép đổi model từng bước. Với cấu hình Groq mặc định, **Qwen 3.8 27B** có hai vai trò qua hai lượt gọi riêng. Lượt thị giác đọc ảnh và tạo mô tả. Lượt chat dùng câu hỏi, bản chép lời và các đoạn trích để trả lời hoặc gọi công cụ như `search_policy` và `lookup_order`. **BGE-M3** chỉ mã hóa văn bản để tìm các đoạn trong chỉ mục chính sách. Tệp đính kèm chat được dùng trong lượt gửi, còn tài liệu chính sách đi qua luồng nạp và lập chỉ mục riêng. [Luồng đính kèm](backend/apps/chat/media.py) · [Cấu hình model](backend/agent/llm.py) · [Groq Vision](https://console.groq.com/docs/vision) · [Groq Speech to Text](https://console.groq.com/docs/speech-to-text) · [OpenAI Transcription](https://developers.openai.com/api/docs/models/gpt-4o-mini-transcribe)
 
 Tích hợp riêng dùng `POST /api/chat/` với JSON cho văn bản hoặc `multipart/form-data` khi đính kèm. Để hỗ trợ dừng, gửi UUID `turn_id` cùng `session_id` khi tạo lượt rồi gọi `POST /api/chat/<session_id>/<turn_id>/stop/` với cùng cặp UUID.
 
@@ -155,34 +165,39 @@ Thử `TZ-1001 / 1201` vừa giao, `TZ-1003 / 1203` quá hạn bảo hành, `TZ-
 
 ## Đánh giá định lượng
 
+Lần chạy ngày **05/12/2026** dùng **BGE-M3** cho truy xuất và **Qwen 3.8 27B qua Groq** cho agent. Bộ chuẩn gồm **52 câu** trên dữ liệu mô phỏng, với **16 câu hiệu chỉnh** và **36 câu kiểm thử agent**. Bước đánh giá truy xuất gồm **22 câu kiểm thử** trong tập này, trong đó **20 câu có tài liệu và mục kỳ vọng**. [Bộ câu hỏi](eval/questions.jsonl) · [Kết quả chạy](eval/results/summary.json)
+
+| Chỉ số | Cỡ mẫu | Kết quả |
+|---|---:|---:|
+| Truy xuất đúng tài liệu và mục ở vị trí 1 | 20 | 19/20 (95%) |
+| Truy xuất đúng tài liệu và mục trong top 3 / top 5 | 20 | 20/20 (100%) / 20/20 (100%) |
+| Ngưỡng cosine hiệu chỉnh | 16 | 0,518793 |
+| Balanced accuracy của ngưỡng hiệu chỉnh trên tập kiểm thử truy xuất | 22 | 100% |
+| Lượt agent chấm được | 36 | 32/36 |
+| Lỗi nhà cung cấp | 36 | 4/36 |
+| Câu trả lời đạt tiêu chí từ khóa | 32 | 29/32 (90,6%) |
+| Chuỗi công cụ đúng tên và thứ tự | 32 | 25/32 (78,1%) |
+| Trích đúng tài liệu và mục | 22 | 18/22 (81,8%) |
+| Số bước công cụ trung bình | 32 | 1,50 |
+| Độ trễ trung bình | 32 | 2.947 ms |
+| Chuyển nhân viên đúng / thừa / thiếu | 32 (3 cần chuyển) | 3 / 1 / 0 |
+
+Hit@k tính khi đoạn đúng xuất hiện trong k kết quả đầu. Điểm trả lời là tỷ lệ đạt tiêu chí từ khóa trên lượt chấm được. Tỷ lệ trích nguồn tính trên các lượt chấm được có nguồn kỳ vọng. Độ trễ loại thời gian chờ chủ động giữa các lần gọi API. Các lỗi ghi nhận gồm 2 `http_400`, 2 `http_429`.
+
+Lần chạy agent dùng `RETRIEVAL_THRESHOLD=0.6`. Giá trị này được ưu tiên hơn ngưỡng đo từ 16 câu hiệu chỉnh. Ngày tính hạn của đơn lấy theo mốc fixture. Dùng `--as-of` để đặt ngày cụ thể.
+
 ```powershell
-.venv/Scripts/python.exe -m eval.run_eval --retrieval-only --calibrate
-.venv/Scripts/python.exe -m eval.run_eval --calibrate
+$env:RETRIEVAL_THRESHOLD = "0.6"
+.venv/Scripts/python.exe -m eval.run_eval --calibrate --interval 3
 ```
 
-Script quét điểm truy xuất trên 16 câu hiệu chỉnh, chọn ngưỡng có balanced accuracy cao nhất và lưu vào `threshold.json`. Backend ưu tiên giá trị `RETRIEVAL_THRESHOLD` trong `.env` nếu đã đặt. Bộ đánh giá chuẩn có 36 câu kiểm thử agent. Hit@k yêu cầu đúng cả tên tài liệu và mục. Điểm câu trả lời yêu cầu khớp ít nhất một cụm trong mỗi nhóm từ khóa chấp nhận được. Chuỗi tool được đối chiếu theo tên và thứ tự. Độ trễ gồm thời gian truy xuất và LLM, trừ thời gian chờ chủ động giữa các request đánh giá. Các câu về đơn hàng tính theo ngày của fixture, có thể ghi đè bằng `--as-of`.
-
-Bảng dưới ghi kết quả của lần đo chuẩn đã lưu. Mỗi lần chạy tạo kết quả mới theo model, chỉ mục và cấu hình đang dùng.
-
-| Chỉ số | Kết quả |
-|---|---:|
-| Hit@1 trên 20 câu chính sách kiểm thử | 95% |
-| Hit@3 và Hit@5 | 100% |
-| Ngưỡng BGE-M3 từ 16 câu hiệu chỉnh | 0,518793 |
-| Trả lời đạt bộ từ khóa trên 36 câu agent | 91,7% |
-| Chuỗi tool đúng | 97,2% |
-| Trích đúng tài liệu và mục trên 25 câu có nguồn kỳ vọng | 92,0% |
-| Số bước trung bình | 1,00 |
-| Độ trễ trung bình | 1.794 ms |
-| Chuyển người đúng / thừa / thiếu | 3 / 0 / 0 |
-
-Để thử cách nói đời thường, tình huống sát hạn, câu hỏi nhiều ý và xác minh đơn, chạy [bộ 20 câu khó](eval/questions_stress.jsonl). Đáp án đối chiếu với chính sách mô phỏng TechZone.
+Để thử thêm cách nói đời thường, tình huống sát hạn, câu hỏi nhiều ý và xác minh đơn, chạy bộ 20 câu khó. [Bộ câu khó](eval/questions_stress.jsonl)
 
 ```powershell
 .venv/Scripts/python.exe -m eval.run_eval --questions eval/questions_stress.jsonl --out-dir eval/results/stress --interval 5
 ```
 
-Kết quả mặc định ghi vào `eval/results/`. `retrieval.csv` ghi thứ hạng nguồn. `threshold_sweep.csv` được tạo khi dùng `--calibrate`. `agent.csv` ghi từng câu trả lời, kết quả trích nguồn và truy vấn đã gửi tới tool trong cột `tool_trace`. `summary.json` ghi số lượt có thể chấm (`rated`), số lỗi nhà cung cấp (`provider_errors`) và các tỷ lệ. Tỷ lệ trả lời đúng tính trên các lượt có thể chấm. Lượt Qwen chọn riêng 9 ca khó ghi nhận 4/8 câu đạt tiêu chí tự động và 1 lỗi HTTP 429.
+Kết quả mặc định ghi vào `eval/results/`. `retrieval.csv` ghi thứ hạng truy xuất, `threshold_sweep.csv` ghi các ngưỡng thử, `agent.csv` ghi từng lượt cùng dấu vết công cụ và `summary.json` ghi số liệu tổng hợp.
 
 ## Docker Compose
 
@@ -210,15 +225,12 @@ docker compose exec -w /app backend python -m eval.run_eval --retrieval-only --c
 3. Chạy các lệnh Docker Compose và nạp dữ liệu. Các cổng Compose lắng nghe trên loopback. Đặt reverse proxy HTTPS cho `127.0.0.1:8501` và bật chuyển tiếp WebSocket. [Đưa Streamlit lên tên miền](https://docs.streamlit.io/knowledge-base/deploy/deploy-streamlit-domain-port-80)
 4. Kiểm tra trang chủ, các trang nhân viên với token, một câu RAG và một ticket. Sao lưu Postgres và volume tài liệu nếu lưu thêm dữ liệu ngoài bộ demo.
 
-## Demo trong 2 phút
+## Kịch bản demo
 
-| Thời gian | Thao tác |
-|---|---|
-| 0:00–0:25 | Mở Dashboard, đổi bộ lọc và chỉ ra số liệu đến từ API |
-| 0:25–0:45 | Tìm một sản phẩm và cập nhật tồn kho |
-| 0:45–1:10 | Hỏi “Đổi ý và máy đủ phụ kiện thì hoàn bao nhiêu phần trăm?” và mở nguồn mục 2.1. Thử **■ Dừng** ở một lượt mới nếu agent còn đang xử lý. |
-| 1:10–1:40 | Hỏi về hoàn tiền với `TZ-1001`, bốn số cuối `1201` và lý do đổi ý, rồi mở danh sách tool |
-| 1:40–2:00 | Gửi “Cho mình gặp nhân viên”, đọc mã ticket và mở ticket trong trang nhân viên |
+1. **Hỏi chính sách.** Hỏi thời hạn đổi trả điện thoại mới và mở **Nguồn trích dẫn** để đọc điều khoản.
+2. **Tra đơn.** Hỏi tình trạng đơn mô phỏng `TZ-1001`. Trợ lý yêu cầu bổ sung bốn số cuối điện thoại đặt hàng.
+3. **Xác minh.** Gửi mã đơn cùng bốn số cuối mô phỏng `1201` để xem trạng thái đơn.
+4. **Chuyển nhân viên.** Gửi “Cho mình gặp nhân viên hỗ trợ nhé” và xem mã ticket được tạo trong cùng cuộc trò chuyện.
 
 Mốc ngày ảnh hưởng đến kết quả của đơn mô phỏng. Khi cần làm mới tình huống demo, sinh fixture với ngày demo và nạp vào một database demo mới.
 

@@ -21,6 +21,7 @@ data/index/*
 data/media/
 eval/results/*
 !eval/results/.gitkeep
+!eval/results/summary.json
 !eval/results/dashboard.png
 !eval/results/tro-ly-ai.png
 

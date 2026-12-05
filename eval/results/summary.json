@@ -1,0 +1,46 @@
+{
+  "retrieval_questions": 20,
+  "retrieval_hit_rate": {
+    "hit@1": 0.95,
+    "hit@3": 1,
+    "hit@5": 1
+  },
+  "calibration": {
+    "threshold": 0.518793,
+    "tp": 8,
+    "tn": 8,
+    "fp": 0,
+    "fn": 0,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "balanced_accuracy": 1.0
+  },
+  "test_threshold_metrics": {
+    "threshold": 0.518793,
+    "tp": 20,
+    "tn": 2,
+    "fp": 0,
+    "fn": 0,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "balanced_accuracy": 1.0
+  },
+  "agent": {
+    "requested": 36,
+    "recorded": 36,
+    "rated": 32,
+    "provider_errors": 4,
+    "answer_accuracy": 0.90625,
+    "tool_sequence_accuracy": 0.78125,
+    "citation_accuracy": 0.8181818181818182,
+    "mean_steps": 1.5,
+    "mean_latency_ms": 2947,
+    "escalation_correct": 3,
+    "escalation_extra": 1,
+    "escalation_missed": 0,
+    "escalation_recall": 1.0,
+    "extra_rate": 0.03125,
+    "missed_rate": 0.0,
+    "escalation_decision_accuracy": 0.96875
+  }
+}
