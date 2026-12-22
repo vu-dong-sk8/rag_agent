@@ -1,16 +1,34 @@
 ﻿# TechZone
 
-[![Xem video demo TechZone trên giao diện Trợ lý AI](docs/techzone-demo.jpg)](docs/techzone-demo.mp4)
+<p align="center">
+  <video controls preload="metadata" poster="./docs/techzone-demo.jpg" width="100%">
+    <source src="./docs/techzone-demo.mp4" type="video/mp4">
+    Trình xem này không phát video nội tuyến. <a href="./docs/techzone-demo.mp4">Mở video demo MP4</a>.
+  </video>
+</p>
 
-[Xem video demo MP4, 1 phút 08 giây](docs/techzone-demo.mp4) · Hỏi chính sách → tra đơn → xác minh → chuyển nhân viên.
+[![Mở video demo TechZone (MP4)](./docs/techzone-demo.jpg)](./docs/techzone-demo.mp4)
+
+[Mở video demo MP4, 1 phút 08 giây](./docs/techzone-demo.mp4) · Hỏi chính sách → tra đơn → xác minh → chuyển nhân viên.
 
 Ứng dụng tiếng Việt để quản lý điện thoại, laptop, đơn hàng và yêu cầu hỗ trợ. Nhân viên theo dõi số liệu bằng dashboard Plotly. Khách hàng hỏi chính sách có trích nguồn, tra đơn sau xác minh và nhận mã ticket khi cần trao đổi với nhân viên.
 
 **Dữ liệu demo.** Các chính sách là bản biên soạn mô phỏng của TechZone. Mã đơn, thông tin xác minh, đơn hàng và tình huống trong bộ eval đều dùng dữ liệu mô phỏng.
 
+## Chức năng
+
+- **Dashboard:** lọc theo hãng, danh mục, trạng thái đơn và khoảng ngày; xem số liệu danh mục, giá, đơn hàng, hoạt động trợ lý, lượt gọi tool và câu hỏi thường gặp.
+- **Sản phẩm:** tìm kiếm và lọc theo hãng, danh mục, khoảng giá; sắp xếp, phân trang, thêm, sửa và xóa sản phẩm.
+- **Đơn hàng:** tìm theo mã đơn, khách hàng hoặc số điện thoại; lọc trạng thái, sắp xếp và quản lý đơn nhiều sản phẩm. Giá từng dòng được lưu tại đơn và tổng tiền được tính từ số lượng cùng đơn giá.
+- **Trợ lý AI:** tạo cuộc trò chuyện mới, hỏi chính sách có nguồn, tra đơn sau xác minh, gửi tệp/ảnh/ghi âm, xem bản chép lời và các tool đã gọi; có thể dừng lượt đang chạy.
+- **Tài liệu chính sách:** xem phiên bản và trạng thái chỉ mục, tải PDF/DOCX tối đa 10 MB kèm chủ đề, ngày hiệu lực và nguồn tham khảo, rồi chủ động xây lại chỉ mục FAISS.
+- **Ticket hỗ trợ:** tìm theo nội dung, lọc trạng thái và độ ưu tiên; thêm, sửa, sắp xếp và xóa ticket. Ticket do trợ lý tạo liên kết với cuộc trò chuyện.
+
+Các trang nội bộ yêu cầu `ADMIN_API_TOKEN` theo hướng dẫn ở mục **Quyền nhân viên**. Khách có thể dùng Trợ lý AI mà không cần mã nhân viên.
+
 ## Kiến trúc
 
-![Sơ đồ TechZone. Streamlit gọi Django REST API và agent gọi Groq hoặc OpenAI. ETL nạp sản phẩm vào PostgreSQL hoặc SQLite. BGE-M3 mã hóa tài liệu để agent truy xuất qua FAISS.](docs/architecture.png)
+![Sơ đồ TechZone. Streamlit gọi Django REST API và agent gọi Groq hoặc OpenAI. ETL nạp sản phẩm vào PostgreSQL hoặc SQLite. BGE-M3 mã hóa tài liệu để agent truy xuất qua FAISS.](./docs/architecture.png)
 
 - `frontend/api_client.py` xử lý mọi kết nối HTTP từ Streamlit. Backend tính thống kê, kiểm tra dữ liệu nhập và trả phân trang.
 - `backend/agent/` chạy bằng Python thuần. Django cung cấp hàm đọc đơn và lưu các lượt chat đã hoàn tất cùng dấu vết gọi công cụ và ticket trong một giao dịch.
@@ -242,9 +260,9 @@ Mốc ngày ảnh hưởng đến kết quả của đơn mô phỏng. Khi cần
 
 Ảnh minh họa từ các lượt chạy demo.
 
-![Dashboard TechZone với danh mục sản phẩm và đơn hàng mô phỏng](eval/results/dashboard.png)
+![Dashboard TechZone với danh mục sản phẩm và đơn hàng mô phỏng](./eval/results/dashboard.png)
 
-![Trợ lý TechZone đọc các tệp văn bản và ảnh đính kèm](eval/results/tro-ly-ai.png)
+![Trợ lý TechZone đọc các tệp văn bản và ảnh đính kèm](./eval/results/tro-ly-ai.png)
 
 ## Giới hạn
 
