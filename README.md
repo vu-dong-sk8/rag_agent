@@ -1,13 +1,6 @@
 ﻿# TechZone
 
-<p align="center">
-  <video controls preload="metadata" poster="./docs/techzone-demo.jpg" width="100%">
-    <source src="./docs/techzone-demo.mp4" type="video/mp4">
-    Trình xem này không phát video nội tuyến. <a href="./docs/techzone-demo.mp4">Mở video demo MP4</a>.
-  </video>
-</p>
-
-[![Mở video demo TechZone (MP4)](./docs/techzone-demo.jpg)](./docs/techzone-demo.mp4)
+[![Mở video demo TechZone (MP4)](https://raw.githubusercontent.com/vu-dong-sk8/rag_agent/main/docs/techzone-demo.jpg)](https://github.com/vu-dong-sk8/rag_agent/blob/main/docs/techzone-demo.mp4)
 
 [Mở video demo MP4, 1 phút 08 giây](./docs/techzone-demo.mp4) · Hỏi chính sách → tra đơn → xác minh → chuyển nhân viên.
 
@@ -28,7 +21,7 @@ Các trang nội bộ yêu cầu `ADMIN_API_TOKEN` theo hướng dẫn ở mục
 
 ## Kiến trúc
 
-![Sơ đồ TechZone. Streamlit gọi Django REST API và agent gọi Groq hoặc OpenAI. ETL nạp sản phẩm vào PostgreSQL hoặc SQLite. BGE-M3 mã hóa tài liệu để agent truy xuất qua FAISS.](./docs/architecture.png)
+![Sơ đồ TechZone. Streamlit gọi Django REST API và agent gọi Groq hoặc OpenAI. ETL nạp sản phẩm vào PostgreSQL hoặc SQLite. BGE-M3 mã hóa tài liệu để agent truy xuất qua FAISS.](https://raw.githubusercontent.com/vu-dong-sk8/rag_agent/main/docs/architecture.png)
 
 - `frontend/api_client.py` xử lý mọi kết nối HTTP từ Streamlit. Backend tính thống kê, kiểm tra dữ liệu nhập và trả phân trang.
 - `backend/agent/` chạy bằng Python thuần. Django cung cấp hàm đọc đơn và lưu các lượt chat đã hoàn tất cùng dấu vết gọi công cụ và ticket trong một giao dịch.
@@ -260,9 +253,9 @@ Mốc ngày ảnh hưởng đến kết quả của đơn mô phỏng. Khi cần
 
 Ảnh minh họa từ các lượt chạy demo.
 
-![Dashboard TechZone với danh mục sản phẩm và đơn hàng mô phỏng](./eval/results/dashboard.png)
+![Dashboard TechZone với danh mục sản phẩm và đơn hàng mô phỏng](https://raw.githubusercontent.com/vu-dong-sk8/rag_agent/main/eval/results/dashboard.png)
 
-![Trợ lý TechZone đọc các tệp văn bản và ảnh đính kèm](./eval/results/tro-ly-ai.png)
+![Trợ lý TechZone đọc các tệp văn bản và ảnh đính kèm](https://raw.githubusercontent.com/vu-dong-sk8/rag_agent/main/eval/results/tro-ly-ai.png)
 
 ## Giới hạn
 
